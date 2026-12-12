@@ -41,12 +41,12 @@ enum PaymentParser {
             .replacingOccurrences(of: "\r\n", with: "\n")
             .replacingOccurrences(of: "\r", with: "\n")
         // 全角数字转半角
-        s = String(s.unicodeScalars.map { scalar -> UnicodeScalar in
+        s = String(String.UnicodeScalarView(s.unicodeScalars.map { scalar -> UnicodeScalar in
             if scalar.value >= 0xFF10 && scalar.value <= 0xFF19 {
                 return UnicodeScalar(scalar.value - 0xFEE0) ?? scalar
             }
             return scalar
-        })
+        }))
         // 修复 OCR 把小数点识别为 " · "
         s = replaceRegex(s, pattern: "(\\d)\\s*[·•‧.]\\s*(\\d)", template: "$1.$2")
         return s.trimmingCharacters(in: .whitespacesAndNewlines)
